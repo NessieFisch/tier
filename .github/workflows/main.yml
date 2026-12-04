@@ -1,0 +1,65 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: fabric-1.21.11,   loader: fabric,   args: "-PfabricFamily=1.21.11" }
+          - { id: fabric-26,        loader: fabric,   args: "-PfabricFamily=26" }
+          - { id: neoforge-1.21.11, loader: neoforge, args: "-Pmc=1.21.11" }
+          - { id: neoforge-26.1.2,  loader: neoforge, args: "-Pmc=26.1.2" }
+          - { id: neoforge-26.2,    loader: neoforge, args: "-Pmc=26.2" }
+          - { id: neoforge-26.3,    loader: neoforge, args: "-Pmc=26.3" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.6.0' }
+      - name: Work out version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V="1.0.0-dev"; fi
+          echo "MOD_VERSION=$V" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          gradle :${{ matrix.loader }}:build -Ploader=${{ matrix.loader }} ${{ matrix.args }} -Pmod_version=$MOD_VERSION --console=plain 2>&1 | tee build.log
+          s=${PIPESTATUS[0]}
+          echo "=============== ERROR SUMMARY ==============="
+          grep -B2 -A12 -E "What went wrong|error:" build.log | head -40 || true
+          exit $s
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echotiers-${{ matrix.id }}
+          path: |
+            ${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.loader }}/build/libs/*-sources.jar
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          generate_release_notes: true
