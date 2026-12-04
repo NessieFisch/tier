@@ -1,0 +1,26 @@
+// Fabric for Minecraft 26.1 - 26.3 (unobfuscated, Java 25). One jar covers all three.
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+}
+
+base.archivesName = 'echotiers-fabric-mc26.1-26.3'
+def mcv = findProperty('mc') ?: '26.1.2'   // compile against the oldest 26.x patch
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcv}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+version = mod_version
+tasks.processResources {
+    inputs.property 'version', mod_version
+    filesMatching('fabric.mod.json') {
+        expand version: mod_version, mc_range: '>=26.1 <26.4', java: '25'
+    }
+}
+java { withSourcesJar() }

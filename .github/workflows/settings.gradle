@@ -1,0 +1,22 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    // lets Gradle download the right JDK (21 or 25) by itself
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'echotiers'
+
+// Select what to build:  -Ploader=fabric|neoforge   (and -PfabricFamily=1.21.11|26 for Fabric)
+def loader = providers.gradleProperty('loader').getOrElse('fabric')
+include loader
+if (loader == 'fabric') {
+    def family = providers.gradleProperty('fabricFamily').getOrElse('26')
+    project(':fabric').buildFileName = "build-${family}.gradle"
+}

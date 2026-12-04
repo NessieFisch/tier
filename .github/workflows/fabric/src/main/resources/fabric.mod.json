@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "echotiers",
+  "version": "${version}",
+  "name": "Echo TierTagger",
+  "description": "Shows Echo Tiers ranks next to player names, above their heads and in the tab list.",
+  "authors": ["Echo Tiers"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["net.echotiers.mod.fabric.EchoTiersFabric"]
+  },
+  "mixins": ["echotiers.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "${mc_range}",
+    "java": ">=${java}"
+  }
+}

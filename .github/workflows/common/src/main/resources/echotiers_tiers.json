@@ -1,0 +1,128 @@
+{
+  "players": {
+    "Vexorin": {
+      "crystal": "HT1",
+      "uhc": "HT1",
+      "pot": "HT2",
+      "nethop": "HT1",
+      "diasmp": "HT2",
+      "sword": "HT1",
+      "axe": "HT2",
+      "mace": "HT1",
+      "spear": "HT3",
+      "cart": "HT2"
+    },
+    "nyxshade": {
+      "crystal": "HT1",
+      "uhc": "LT1",
+      "pot": "HT1",
+      "nethop": "HT2",
+      "diasmp": "HT1",
+      "sword": "HT3",
+      "axe": "LT2",
+      "mace": "HT2",
+      "spear": "HT1",
+      "cart": "HT3"
+    },
+    "Kairo_": {
+      "crystal": "LT1",
+      "uhc": "HT2",
+      "pot": "HT1",
+      "nethop": "LT2",
+      "diasmp": "HT3",
+      "sword": "HT1",
+      "axe": "HT2",
+      "mace": "LT2",
+      "cart": "HT2"
+    },
+    "mooncrawler": {
+      "crystal": "HT2",
+      "uhc": "HT3",
+      "nethop": "HT2",
+      "diasmp": "HT1",
+      "sword": "HT2",
+      "axe": "HT3",
+      "spear": "HT2",
+      "cart": "LT3"
+    },
+    "_Zephyra": {
+      "crystal": "HT2",
+      "uhc": "HT2",
+      "pot": "LT2",
+      "nethop": "HT3",
+      "sword": "LT2",
+      "axe": "HT2",
+      "mace": "HT3",
+      "spear": "LT3"
+    },
+    "blitzkrieg99": {
+      "crystal": "LT2",
+      "pot": "HT2",
+      "nethop": "HT3",
+      "diasmp": "HT3",
+      "sword": "HT2",
+      "mace": "HT3",
+      "spear": "HT3",
+      "cart": "HT4"
+    },
+    "ashenwolf": {
+      "crystal": "HT3",
+      "uhc": "HT3",
+      "pot": "HT2",
+      "diasmp": "LT3",
+      "sword": "HT3",
+      "axe": "LT3",
+      "spear": "HT3",
+      "cart": "HT3"
+    },
+    "iceveil": {
+      "uhc": "HT3",
+      "pot": "LT3",
+      "nethop": "HT3",
+      "diasmp": "HT3",
+      "sword": "LT3",
+      "axe": "HT3",
+      "mace": "LT3",
+      "cart": "HT4"
+    },
+    "Dr1ftking": {
+      "crystal": "HT3",
+      "uhc": "LT3",
+      "pot": "HT3",
+      "nethop": "HT4",
+      "sword": "HT3",
+      "axe": "HT4",
+      "mace": "HT3",
+      "spear": "HT4"
+    },
+    "pulsewave_": {
+      "crystal": "LT3",
+      "uhc": "HT4",
+      "pot": "HT3",
+      "nethop": "HT4",
+      "diasmp": "HT3",
+      "axe": "HT4",
+      "mace": "HT4",
+      "cart": "LT3"
+    },
+    "r4venclaw": {
+      "crystal": "HT4",
+      "pot": "LT3",
+      "nethop": "HT4",
+      "diasmp": "HT4",
+      "sword": "HT3",
+      "axe": "HT4",
+      "spear": "LT4",
+      "cart": "HT4"
+    },
+    "slumber": {
+      "uhc": "HT4",
+      "pot": "HT4",
+      "nethop": "LT4",
+      "diasmp": "HT4",
+      "sword": "HT4",
+      "mace": "HT5",
+      "spear": "HT4"
+    }
+  }
+}

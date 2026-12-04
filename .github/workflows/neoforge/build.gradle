@@ -1,0 +1,33 @@
+// NeoForge. Pick the Minecraft version with -Pmc=1.21.11 | 26.1.2 | 26.2 | 26.3 (see ../versions.properties)
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+def mcv = findProperty('mc') ?: '26.3'
+def versions = new Properties()
+file('../versions.properties').withInputStream { versions.load(it) }
+def nfv = versions.getProperty("${mcv}.neoforge")
+if (nfv == null) throw new GradleException("Unknown Minecraft version ${mcv}; add it to versions.properties")
+def modern = !mcv.startsWith('1.')          // 26.x is unobfuscated and needs Java 25
+
+version = mod_version
+base.archivesName = "echotiers-neoforge-mc${mcv}"
+java.toolchain.languageVersion = JavaLanguageVersion.of(modern ? 25 : 21)
+java { withSourcesJar() }
+
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+
+neoForge {
+    version = nfv
+    runs { client { client() } }
+    mods { echotiers { sourceSet sourceSets.main } }
+}
+
+tasks.processResources {
+    def props = [mod_version: mod_version, neo_min: nfv, mc_range: modern ? '[26.1,26.4)' : '[1.21.11,1.22)']
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}

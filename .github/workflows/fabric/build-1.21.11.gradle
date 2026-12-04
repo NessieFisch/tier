@@ -1,0 +1,26 @@
+// Fabric for Minecraft 1.21.11 (obfuscated, remapped with Mojang names, Java 21).
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17-SNAPSHOT'
+}
+
+base.archivesName = 'echotiers-fabric-mc1.21.11'
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets.main {
+    java.srcDir '../common/src/main/java'
+    resources.srcDir '../common/src/main/resources'
+}
+version = mod_version
+tasks.processResources {
+    inputs.property 'version', mod_version
+    filesMatching('fabric.mod.json') {
+        expand version: mod_version, mc_range: '1.21.11', java: '21'
+    }
+}
+java { withSourcesJar() }
