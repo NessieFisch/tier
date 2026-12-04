@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "echotiers"
+version = "${mod_version}"
+displayName = "Echo TierTagger"
+authors = "Echo Tiers"
+description = '''Shows Echo Tiers ranks next to player names, above their heads and in the tab list.'''
+
+[[mixins]]
+config = "echotiers.mixins.json"
+
+[[dependencies.echotiers]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_min},)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.echotiers]]
+modId = "minecraft"
+type = "required"
+versionRange = "${mc_range}"
+ordering = "NONE"
+side = "CLIENT"
